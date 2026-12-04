@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Сахарок">
+<title>Сахарок</title>
+<style>
+:root{--bg:#F2F2F7;--s:#fff;--s2:#F2F2F7;--ink:#000;--mu:#6C6C70;--sep:rgba(60,60,67,.18);--blue:#007AFF;--green:#34C759;--org:#FF9500;--red:#FF3B30;--tab:rgba(249,249,249,.86);color-scheme:light dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#000;--s:#1C1C1E;--s2:#2C2C2E;--ink:#fff;--mu:#98989F;--sep:rgba(84,84,88,.6);--blue:#0A84FF;--green:#30D158;--org:#FF9F0A;--red:#FF453A;--tab:rgba(28,28,30,.86)}}
+:root[data-theme="dark"]{--bg:#000;--s:#1C1C1E;--s2:#2C2C2E;--ink:#fff;--mu:#98989F;--sep:rgba(84,84,88,.6);--blue:#0A84FF;--green:#30D158;--org:#FF9F0A;--red:#FF453A;--tab:rgba(28,28,30,.86)}
+html{scroll-padding-top:env(safe-area-inset-top,0px);-webkit-text-size-adjust:100%}
+html.sr{font-size:118%}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.35 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+main{max-width:560px;margin:0 auto;padding:12px 16px 110px}
+h1{font-size:34px;line-height:1.1;font-weight:700;letter-spacing:-.4px;margin:8px 0 16px}
+h3{font-size:13px;font-weight:400;color:var(--mu);text-transform:none;margin:22px 16px 6px}
+p{margin:0 0 10px}
+.mu{color:var(--mu);font-size:14px}
+.g{background:var(--s);border-radius:12px;overflow:hidden}
+.c{display:flex;align-items:center;gap:12px;padding:12px 16px;min-height:46px;position:relative}
+.c+.c::before{content:"";position:absolute;top:0;left:16px;right:0;border-top:.5px solid var(--sep)}
+.c>.f{flex:1;min-width:0}
+.c b{font-weight:600}
+.pad{padding:16px}
+.btn{display:block;width:100%;border:0;border-radius:12px;background:var(--blue);color:#fff;font:inherit;font-weight:600;padding:14px;margin-top:12px;cursor:pointer}
+.btn.gray{background:var(--s2);color:var(--blue)}
+.btn.red{background:var(--red)}
+.lnk{background:none;border:0;color:var(--blue);font:inherit;cursor:pointer;padding:6px 0}
+input[type=text],input[type=number],input[type=time],select{width:100%;border:0;background:var(--s2);color:var(--ink);border-radius:10px;padding:11px 12px;font:inherit;min-width:0}
+.c input,.c select{flex:1;width:auto}
+.err{color:var(--red);font-size:14px;min-height:18px;margin:6px 0 0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{position:relative}
+.chips input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
+.chips span{display:block;padding:8px 14px;border-radius:999px;background:var(--s2)}
+.chips input:checked+span{background:var(--blue);color:#fff;font-weight:600}
+.chips input:focus-visible+span,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.sw{appearance:none;-webkit-appearance:none;width:51px!important;height:31px;flex:none!important;border-radius:16px;background:var(--s2);position:relative;cursor:pointer;margin:0;padding:0}
+.sw::after{content:"";position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 2px 4px rgba(0,0,0,.3);transition:transform .2s}
+.sw:checked{background:var(--green)}
+.sw:checked::after{transform:translateX(20px)}
+.ringbox{text-align:center;padding:20px 16px}
+.ring{width:200px;height:200px}
+.pill{display:inline-block;font-size:14px;font-weight:600;padding:3px 12px;border-radius:999px;color:#fff}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.tile{background:var(--s);border-radius:12px;padding:14px 16px}
+.big{font-size:28px;font-weight:700;letter-spacing:-.3px}
+.days{display:flex;gap:6px;margin:0 0 12px}
+.days button{flex:1;border:0;border-radius:10px;padding:9px 0;background:var(--s);color:var(--ink);font:inherit;font-size:15px;cursor:pointer}
+.days button.on{background:var(--blue);color:#fff;font-weight:600}
+.x{background:none;border:0;color:var(--mu);font:inherit;font-size:20px;padding:4px 8px;cursor:pointer}
+.hero{background:linear-gradient(160deg,#0A84FF,#5E5CE6);color:#fff;border-radius:16px;padding:22px 20px}
+.hero h2{font-size:24px;margin:0 0 6px;letter-spacing:-.3px}
+.hero .btn{background:#fff;color:#0A57C8}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--tab);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-top:.5px solid var(--sep);padding-bottom:env(safe-area-inset-bottom,0px);z-index:4}
+nav button{flex:1;background:none;border:0;padding:8px 0 6px;color:var(--mu);font:inherit;font-size:10.5px;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer}
+nav svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+nav button[aria-current="page"]{color:var(--blue)}
+.sosb{position:fixed;right:14px;top:calc(env(safe-area-inset-top,0px) + 10px);background:var(--red);color:#fff;border:0;border-radius:999px;padding:7px 16px;font:inherit;font-weight:700;font-size:15px;z-index:3;cursor:pointer}
+#ov{position:fixed;inset:0;background:rgba(0,0,0,.4);display:none;align-items:flex-end;justify-content:center;z-index:9}
+#ov.on{display:flex}
+#sh{background:var(--bg);width:100%;max-width:560px;border-radius:14px 14px 0 0;padding:8px 16px calc(16px + env(safe-area-inset-bottom,0px));max-height:90%;overflow:auto}
+.grab{width:36px;height:5px;border-radius:3px;background:var(--sep);margin:0 auto 12px}
+#toast{position:fixed;left:16px;right:16px;bottom:calc(76px + env(safe-area-inset-bottom,0px));max-width:528px;margin:auto;background:var(--ink);color:var(--bg);border-radius:14px;padding:12px 16px;display:none;justify-content:space-between;align-items:center;gap:8px;z-index:8}
+#toast.on{display:flex}
+#toast .x{color:inherit}
+</style>
+</head>
+<body>
+<button class="sosb" onclick="sos()">SOS</button>
+<main id="app"></main>
+<nav id="nav"></nav>
+<div id="toast" role="status"></div>
+<div id="ov" onclick="if(event.target==this)shut()"><div id="sh" role="dialog" aria-modal="true"></div></div>
+<script>
+const AL={gluten:'Глютен',lactose:'Лактоза',nuts:'Орехи',eggs:'Яйца',fish:'Рыба и морепродукты',soy:'Соя',fructose:'Фруктоза',honey:'Мёд',citrus:'Цитрусовые'};
+const R=[
+{n:'Овсянка на воде с яблоком',c:38,gi:'средний',i:'овсяные хлопья, яблоко, корица',a:['gluten','fructose']},
+{n:'Гречка с курицей и овощами',c:45,gi:'средний',i:'гречка, куриная грудка, кабачок, морковь',a:[]},
+{n:'Омлет с овощами',c:6,gi:'низкий',i:'яйца, томаты, перец, зелень',a:['eggs']},
+{n:'Творог с ягодами',c:12,gi:'низкий',i:'творог, клубника, черника',a:['lactose','fructose']},
+{n:'Запечённая рыба с брокколи',c:8,gi:'низкий',i:'белая рыба, брокколи, оливковое масло',a:['fish']},
+{n:'Салат с авокадо и грецкими орехами',c:9,gi:'низкий',i:'салатные листья, авокадо, грецкие орехи, огурец',a:['nuts']},
+{n:'Чечевичный суп',c:30,gi:'низкий',i:'красная чечевица, морковь, лук, куркума',a:[]},
+{n:'Тофу с овощами',c:10,gi:'низкий',i:'тофу, брокколи, перец, имбирь',a:['soy']},
+{n:'Каша из бурого риса с тыквой',c:40,gi:'средний',i:'бурый рис, тыква, вода',a:[]},
+{n:'Греческий йогурт с яблоком',c:18,gi:'низкий',i:'йогурт без сахара, яблоко, корица',a:['lactose','fructose']},
+{n:'Хлебцы с авокадо и яйцом',c:24,gi:'средний',i:'цельнозерновые хлебцы, авокадо, яйцо',a:['gluten','eggs']},
+{n:'Цитрусовый салат с курицей',c:20,gi:'низкий',i:'грейпфрут, апельсин, куриная грудка, рукола',a:['citrus','fructose']},
+{n:'Индейка с кабачками',c:7,gi:'низкий',i:'филе индейки, кабачок, зелень',a:[]}
+];
+const DAYS=['Пн','Вт','Ср','Чт','Пт','Сб','Вс'],MEALS=['Завтрак','Обед','Ужин'];
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const num=s=>parseFloat(String(s).replace(',','.'));
+const xe=c=>(c/12).toFixed(1).replace('.',',');
+let S={p:null,log:[],rem:[{id:1,t:'08:00',x:'Измерить сахар натощак',on:1},{id:2,t:'13:00',x:'Измерить сахар перед обедом',on:1}],fired:{},sub:0,lm:[],lp:{}};
+try{const r=localStorage.getItem('sk2');if(r)S=Object.assign(S,JSON.parse(r))}catch(e){}
+const save=()=>{try{localStorage.setItem('sk2',JSON.stringify(S))}catch(e){}};
+let tab='today',dsel=(new Date().getDay()+6)%7,DB=null,ME=null,M={},P={};
+const CL={low:'red',ok:'green',high:'org'},SL={low:'Ниже диапазона',ok:'В диапазоне',high:'Выше диапазона'};
+const lo=()=>+S.p.lo,hi=()=>+S.p.hi,st=v=>v<lo()?'low':v>hi()?'high':'ok';
+const kid=()=>S.p&&S.p.age<18;
+const fmt=t=>new Date(t).toLocaleString('ru-RU',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
+const fail=()=>toast('Не удалось сохранить. Нужны права на изменение страницы.');
+const mem=()=>[{id:'me',name:S.p.name||'Я',age:S.p.age,al:S.p.al,me:1},...(DB?Object.values(M).filter(m=>m.id!=ME):S.lm)];
+const plan=()=>DB?P:S.lp;
+(async()=>{try{
+ if(typeof claude=='undefined')return;
+ const u=await claude.use('user');ME=u?await u.id():null;DB=await claude.use('db');if(!DB)return;
+ DB.collection('members').onSnapshot(s=>{M={};s.docs.forEach(d=>M[d.id]=Object.assign({id:d.id},d.data()));if(tab=='fam')render()},()=>{});
+ DB.collection('plan').onSnapshot(s=>{P={};s.docs.forEach(d=>P[d.id]=d.data());if(tab=='fam')render()},()=>{});
+ render();
+}catch(e){DB=null}})();
+
+const chips=(n,sel)=>`<div class="chips">${Object.entries(AL).map(([k,l])=>`<label><input type="checkbox" name="${n}" value="${k}" ${sel.includes(k)?'checked':''}><span>${l}</span></label>`).join('')}</div>`;
+const picked=n=>[...document.querySelectorAll(`input[name=${n}]:checked`)].map(x=>x.value);
+function profForm(p,first){
+ p=p||{name:'',age:'',ty:'1',al:[],lo:4,hi:7.8};
+ const T=[['1','1 типа'],['2','2 типа'],['g','Гестационный']];
+ return `<div class="g"><div class="c"><span>Имя</span><input type="text" id="fn" placeholder="Необязательно" value="${esc(p.name)}" autocomplete="off" style="text-align:right;background:none"></div>
+<div class="c"><span>Возраст</span><input type="number" id="fa" inputmode="numeric" min="1" max="110" value="${p.age}" style="text-align:right;background:none"></div></div>
+<h3>Тип диабета</h3><div class="g pad"><div class="chips">${T.map(([v,l])=>`<label><input type="radio" name="ty" value="${v}" ${p.ty==v?'checked':''}><span>${l}</span></label>`).join('')}</div></div>
+<h3>Аллергии и непереносимости</h3><div class="g pad">${chips('al',p.al)}<p class="mu" style="margin:10px 0 0">Если вашей аллергии нет в списке, проверяйте состав сами.</p></div>
+<h3>Мой диапазон сахара, ммоль/л</h3><div class="g"><div class="c"><span>От</span><input type="text" id="fl" inputmode="decimal" value="${String(p.lo).replace('.',',')}" style="text-align:right;background:none"></div><div class="c"><span>До</span><input type="text" id="fh" inputmode="decimal" value="${String(p.hi).replace('.',',')}" style="text-align:right;background:none"></div></div>
+<p class="mu" style="margin:6px 16px">Поставьте значения, которые назвал врач. Стандартные 4,0 и 7,8 подходят не всем.</p>
+<h3>Коэффициент инсулина на еду</h3><div class="g"><div class="c"><span>Единиц на 1 ХЕ</span><input type="text" id="fi" inputmode="decimal" placeholder="Не задан" value="${p.icr?String(p.icr).replace('.',','):''}" style="text-align:right;background:none"></div></div><p class="mu" style="margin:6px 16px">Заполняйте только по назначению врача. Без него расчёт дозы недоступен.</p><p class="err" id="ferr" role="alert"></p><button class="btn" onclick="saveP()">${first?'Начать':'Сохранить'}</button>`;
+}
+function saveP(){
+ const age=parseInt($('#fa').value),l=num($('#fl').value),h=num($('#fh').value),e=$('#ferr');
+ if(!(age>=1&&age<=110)){e.textContent='Укажите возраст от 1 до 110.';return}
+ if(!(l>=2&&h<=20&&l<h)){e.textContent='Диапазон: «от» меньше «до», значения от 2 до 20.';return}
+ const ty=document.querySelector('input[name=ty]:checked');
+ const iv=$('#fi').value.trim(),ic=iv?num(iv):0;
+ if(iv&&!(ic>=0.1&&ic<=10)){e.textContent='Коэффициент: от 0,1 до 10 единиц на 1 ХЕ.';return}
+ S.p={name:$('#fn').value.trim().slice(0,30),age,ty:ty?ty.value:'1',al:picked('al'),lo:l,hi:h,icr:ic||0};
+ save();if(DB&&ME&&M[ME])join();
+ tab='today';render();scrollTo(0,0);
+}
+function chart(){
+ const Q=S.log.slice(-14);if(Q.length<2)return '';
+ const W=320,H=120,m=10,mx=Math.max(14,...Q.map(x=>x.v))+1,y=v=>H-m-(v-2)/(mx-2)*(H-2*m),x=i=>m+i*(W-2*m)/(Q.length-1);
+ return `<h3>Динамика</h3><div class="g pad"><svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto" role="img" aria-label="График замеров"><rect x="0" y="${y(hi())}" width="${W}" height="${Math.max(2,y(lo())-y(hi()))}" rx="4" style="fill:var(--green);opacity:.16"/><polyline fill="none" style="stroke:var(--blue)" stroke-width="2.5" stroke-linejoin="round" points="${Q.map((q,i)=>x(i)+','+y(q.v)).join(' ')}"/>${Q.map((q,i)=>`<circle cx="${x(i)}" cy="${y(q.v)}" r="4" style="fill:var(--${CL[st(q.v)]})"/>`).join('')}</svg><p class="mu" style="margin:6px 0 0">Зелёная полоса — ваш диапазон.</p></div>`;
+}
+function today(){
+ const p=S.p,L=S.log,last=L[L.length-1],nm=esc(p.name);
+ const hello=p.age<12?`Привет${nm?', '+nm:''}!`:p.age<18?(nm?nm+', привет':'Привет'):`Здравствуйте${nm?', '+nm:''}`;
+ let ring;
+ if(last){
+  const s=st(last.v),k=CL[s],pct=Math.min(1,Math.max(.03,(last.v-2)/12)),C=2*Math.PI*78;
+  ring=`<div class="g ringbox"><svg class="ring" viewBox="0 0 200 200" role="img" aria-label="Последний замер ${last.v} ммоль/л, ${SL[s]}"><circle cx="100" cy="100" r="78" fill="none" style="stroke:var(--s2)" stroke-width="20"/><circle cx="100" cy="100" r="78" fill="none" style="stroke:var(--${k})" stroke-width="20" stroke-linecap="round" stroke-dasharray="${C*pct} ${C}" transform="rotate(-90 100 100)"/><text x="100" y="108" text-anchor="middle" font-size="52" font-weight="700" style="fill:var(--ink)">${String(last.v).replace('.',',')}</text><text x="100" y="132" text-anchor="middle" font-size="15" style="fill:var(--mu)">ммоль/л</text></svg><div><span class="pill" style="background:var(--${k})">${SL[s]}</span></div><p class="mu" style="margin:8px 0 0">${fmt(last.t)}, ${esc(last.c)}</p>${s=='low'?`<p style="margin-top:10px">${kid()?'Скажи взрослому. ':''}Сахар низкий. Откройте SOS: там порядок действий.</p>`:s=='high'?'<p style="margin-top:10px">Выше вашего диапазона. Если так держится или вам плохо, свяжитесь с врачом.</p>':''}</div>`;
+ }else ring='<div class="g pad"><p><b>Первый замер</b></p><p class="mu">Введите значение с глюкометра. Здесь появятся кольцо, график и статистика.</p></div>';
+ const wk=L.filter(x=>x.t>Date.now()-6048e5);
+ const tiles=wk.length?`<div class="tiles"><div class="tile"><div class="big">${(wk.reduce((a,x)=>a+x.v,0)/wk.length).toFixed(1).replace('.',',')}</div><div class="mu">среднее за 7 дней</div></div><div class="tile"><div class="big">${Math.round(100*wk.filter(x=>st(x.v)=='ok').length/wk.length)}%</div><div class="mu">в диапазоне</div></div></div>`:'';
+ const hist=L.length?`<h3>История</h3><div class="g">${L.slice(-5).reverse().map(x=>`<div class="c"><span class="pill" style="background:var(--${CL[st(x.v)]})">${String(x.v).replace('.',',')}</span><span class="f mu">${fmt(x.t)}, ${esc(x.c)}</span><button class="x" aria-label="Удалить замер" onclick="dl(${x.t})">✕</button></div>`).join('')}</div>`:'';
+ return `<h1>${hello}</h1>${p.ty=='g'?'<p class="mu">При беременности цели по сахару строже. Ориентируйтесь на значения врача.</p>':''}${ring}
+<h3>Новый замер</h3><div class="g"><div class="c"><input type="text" id="gv" inputmode="decimal" placeholder="Например, 5,6" aria-label="Сахар, ммоль/л"><select id="gc" aria-label="Когда измеряли"><option>натощак</option><option>до еды</option><option>после еды</option><option>перед сном</option><option>другое</option></select></div></div><p class="err" id="gerr" role="alert"></p><button class="btn" onclick="addG()" style="margin-top:4px">Сохранить замер</button>${tiles}${chart()}${hist}`;
+}
+function food(){
+ const al=S.p.al,ok=R.filter(r=>!r.a.some(a=>al.includes(a))),hid=R.length-ok.length;
+ return `<h1>Еда</h1><p class="mu">Показано ${ok.length} из ${R.length}.${hid?` Ещё ${hid} скрыто: в них есть то, что вы отметили в профиле.`:''} Углеводы указаны на порцию, 1 ХЕ равна 12 г.</p><div class="g">${ok.map(r=>`<div class="c"><div class="f"><b>${r.n}</b><div class="mu">${r.i}</div></div><div style="text-align:right"><b>${r.c} г</b><div class="mu">${xe(r.c)} ХЕ, ГИ ${r.gi}</div></div></div>`).join('')}</div><p class="mu" style="margin:10px 16px">Составы упрощены. Готовые продукты проверяйте по этикетке.</p>`;
+}
+function fam(){
+ if(!S.sub)return `<h1>Семья</h1><div class="hero"><h2>Общий план питания</h2><p>Составляйте меню на неделю вместе с ребёнком и близкими. Блюда подбираются так, чтобы подошли всем сразу, с учётом аллергий каждого.</p><button class="btn" onclick="subOn()">Попробовать бесплатно</button></div>
+<h3>Что входит</h3><div class="g"><div class="c"><span class="f">План на 7 дней: завтрак, обед и ужин</span></div><div class="c"><span class="f">Профиль для ребёнка, даже без своего телефона</span></div><div class="c"><span class="f">Блюда без аллергенов для всех участников</span></div><div class="c"><span class="f">Углеводы и ХЕ за каждый день</span></div></div>
+<p class="mu" style="margin:10px 16px">Демо: оплата в этой версии не подключена, пробный период включается одним нажатием.</p>`;
+ const ms=mem(),pl=plan(),joined=DB&&ME&&M[ME];
+ const sum=MEALS.reduce((a,_,j)=>{const v=pl[dsel+'-'+j];return a+(v&&R[v.r]?R[v.r].c:0)},0);
+ return `<h1>Семья</h1><h3>Участники</h3><div class="g">${ms.map(m=>`<div class="c"><div class="f"><b>${esc(m.name)}${m.me?' (вы)':''}</b><div class="mu">${m.age} лет${m.al&&m.al.length?', без: '+m.al.map(a=>AL[a]).join(', ').toLowerCase():''}</div></div>${m.me?'':`<button class="x" aria-label="Убрать участника" onclick="delM('${esc(m.id)}')">✕</button>`}</div>`).join('')}<div class="c"><button class="lnk" onclick="kidSheet()">Добавить ребёнка или близкого</button></div>${DB&&ME&&!joined?'<div class="c"><button class="lnk" onclick="join(1)">Присоединиться с моим профилем</button></div>':''}</div>
+<p class="mu" style="margin:6px 16px">${DB?'Общий план: изменения видят все, кто открыл эту страницу. Имена и аллергии участников видны всем.':'Общий режим доступен при входе в аккаунт. Пока план хранится только на этом устройстве.'}</p>
+<h3>План на неделю</h3><div class="days">${DAYS.map((d,i)=>`<button class="${i==dsel?'on':''}" onclick="dsel=${i};render()">${d}</button>`).join('')}</div>
+<div class="g">${MEALS.map((m,j)=>{const v=pl[dsel+'-'+j],r=v&&R[v.r];return `<div class="c" style="cursor:pointer" onclick="pick(${j})" role="button" tabindex="0"><div class="f"><div class="mu">${m}</div><b>${r?r.n:'Выбрать блюдо'}</b>${r&&v.by?`<div class="mu">выбрал(а): ${esc(v.by)}</div>`:''}</div>${r?`<span class="mu">${r.c} г</span>`:'<span class="mu">+</span>'}</div>`}).join('')}</div>
+<p class="mu" style="margin:8px 16px"><b>За день: ${sum} г углеводов, ${xe(sum)} ХЕ.</b> Доза зависит от назначений врача.</p><button class="lnk" style="margin:0 16px" onclick="subOff()">Отключить подписку</button>`;
+}
+function pick(j){
+ const ms=mem(),ok=R.map((r,i)=>({...r,i})).filter(r=>!ms.some(m=>(m.al||[]).some(a=>r.a.includes(a)))),k=dsel+'-'+j,cur=plan()[k];
+ sheet(`<h2 style="margin:0 0 4px">${DAYS[dsel]}, ${MEALS[j].toLowerCase()}</h2><p class="mu">Подходят всем участникам: ${ok.length} из ${R.length}.</p><div class="g">${ok.map(r=>`<div class="c" style="cursor:pointer" onclick="setSlot('${k}',${r.i})" role="button" tabindex="0"><div class="f"><b>${r.n}</b></div><span class="mu">${r.c} г</span></div>`).join('')||'<div class="c mu">Нет блюд, которые подошли бы всем.</div>'}</div>${cur?`<button class="btn gray" onclick="clrSlot('${k}')">Убрать из плана</button>`:''}`);
+}
+function setSlot(k,r){shut();const v={r,by:S.p.name||'Я'};if(DB)DB.doc('plan/'+k).set(v).catch(fail);else{S.lp[k]=v;save();render()}}
+function clrSlot(k){shut();if(DB)DB.doc('plan/'+k).delete().catch(fail);else{delete S.lp[k];save();render()}}
+function kidSheet(){sheet(`<h2 style="margin:0 0 10px">Новый участник</h2><div class="g"><div class="c"><span>Имя</span><input type="text" id="kn" style="text-align:right;background:none" autocomplete="off"></div><div class="c"><span>Возраст</span><input type="number" id="ka" inputmode="numeric" min="1" max="110" style="text-align:right;background:none"></div></div><h3>Аллергии и непереносимости</h3><div class="g pad">${chips('kal',[])}</div><p class="err" id="kerr" role="alert"></p><button class="btn" onclick="saveKid()">Добавить</button>`)}
+function saveKid(){
+ const n=$('#kn').value.trim().slice(0,30),a=parseInt($('#ka').value);
+ if(!n||!(a>=1&&a<=110)){$('#kerr').textContent='Укажите имя и возраст от 1 до 110.';return}
+ const d={name:n,age:a,al:picked('kal')};shut();
+ if(DB)DB.collection('members').add(d).catch(fail);else{S.lm.push(Object.assign({id:'k'+Date.now()},d));save();render()}
+}
+function delM(id){if(DB)DB.doc('members/'+id).delete().catch(fail);else{S.lm=S.lm.filter(m=>m.id!=id);save();render()}}
+function join(manual){DB.doc('members/'+ME).set({name:S.p.name||'Участник',age:S.p.age,al:S.p.al}).catch(fail)}
+const subOn=()=>{S.sub=1;save();render()},subOff=()=>{S.sub=0;save();render()};
+function prof(){
+ return `<h1>Профиль</h1>${profForm(S.p,0)}<h3>Напоминания</h3><div class="g">${S.rem.map(r=>`<div class="c"><div class="f"><b>${r.t}</b> ${esc(r.x)}</div><input type="checkbox" class="sw" aria-label="Включить" ${r.on?'checked':''} onchange="tg(${r.id})"><button class="x" aria-label="Удалить" onclick="dr(${r.id})">✕</button></div>`).join('')}<div class="c"><input type="time" id="rt" value="09:00" style="flex:none;width:110px"><input type="text" id="rx" placeholder="Что сделать" aria-label="Текст напоминания"></div></div><p class="err" id="rerr" role="alert"></p><button class="btn gray" onclick="ar()" style="margin-top:4px">Добавить напоминание</button><p class="mu" style="margin:8px 16px">Сигнал приходит, пока приложение открыто. Для настоящих уведомлений нужна установленная версия.</p>
+<h3>Данные</h3><div class="g"><div class="c"><button class="lnk" style="color:var(--red)" onclick="wipe()">Удалить данные на этом устройстве</button></div></div><p class="mu" style="margin:10px 16px">Приложение не заменяет врача. Дозу оно считает только по коэффициенту, который назначил врач.</p>`;
+}
+let SC=null,SB=0,SE='';
+function shrink(f){return new Promise((ok,no)=>{const fr=new FileReader();fr.onerror=no;fr.onload=()=>{const im=new Image();im.onerror=no;im.onload=()=>{const k=Math.min(1,1024/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);c.toBlob(b=>b?ok(b):no(),'image/jpeg',.8)};im.src=fr.result};fr.readAsDataURL(f)})}
+async function scanGo(f){
+ if(!f)return;SB=1;SE='';SC=null;render();
+ try{
+  const sm=typeof claude!='undefined'?await claude.use('sample'):null;
+  if(!sm){SE='Распознавание по фото недоступно: откройте страницу из аккаунта Claude.';SB=0;render();return}
+  const img=await shrink(f),al=Object.keys(AL).join(', ');
+  const r=await sm.json(`Ты помогаешь человеку с диабетом. На фото еда или упаковка продукта. Ответь только JSON без пояснений: {"product":"название по-русски","portion_g":число (оценка массы показанной порции в граммах),"carbs_total_g":число (оценка углеводов во всей порции),"allergens":[ключи из списка: ${al}, которые есть в продукте или вероятны],"allergen_check_reliable":true или false (false, если по фото состав не виден),"confidence":"низкая" или "средняя" или "высокая","note":"одно короткое предложение о том, что в оценке неточно"}. Если на фото нет еды, product = пустая строка, остальное 0.`,{images:[img],cache:false});
+  const c=Math.round(Math.min(300,Math.max(0,+r.carbs_total_g||0)));
+  SC={name:String(r.product||'').slice(0,80),g:Math.round(+r.portion_g||0),c,al:(Array.isArray(r.allergens)?r.allergens:[]).filter(a=>AL[a]),rel:r.allergen_check_reliable===true,conf:['низкая','средняя','высокая'].includes(r.confidence)?r.confidence:'низкая',note:String(r.note||'').slice(0,160)};
+  if(!SC.name){SE='На фото не нашлось еды. Снимите ближе и при хорошем свете.';SC=null}
+ }catch(e){SE='Не получилось распознать фото. Попробуйте ещё раз.'}
+ SB=0;render();
+}
+function scanV(){
+ return `<h1>Скан еды</h1><p class="mu">Сфотографируйте продукт или тарелку. Приложение назовёт продукт и прикинет углеводы. По фото это всегда приблизительно, цифру нужно проверить.</p><button class="btn" ${SB?'disabled':''} onclick="$('#pf').click()">${SB?'Определяю…':'Сфотографировать продукт'}</button><input type="file" id="pf" accept="image/*" capture="environment" hidden onchange="scanGo(this.files[0])">${SE?`<p class="err">${esc(SE)}</p>`:''}${SC?scanRes():''}`;
+}
+function scanRes(){
+ const p=S.p,bad=SC.al.filter(a=>p.al.includes(a));
+ let h=`<h3>Это похоже на</h3><div class="g"><div class="c"><div class="f"><b>${esc(SC.name)}</b><div class="mu">порция около ${SC.g} г, уверенность ${SC.conf}</div></div></div></div>`;
+ if(bad.length)return h+`<div class="g pad" style="margin-top:12px;border:2px solid var(--red)"><b style="color:var(--red)">Осторожно: ${bad.map(a=>AL[a].toLowerCase()).join(', ')}</b><p style="margin:4px 0 0">В продукте это есть или вероятно. Не ешьте. Расчёт дозы для него не делается.</p></div>`;
+ if(!SC.rel&&p.al.length)h+=`<div class="g pad" style="margin-top:12px;border:2px solid var(--org)"><b>Состав по фото не виден</b><p style="margin:4px 0 0">Проверьте этикетку на свои аллергены, прежде чем есть.</p></div>`;
+ return h+`<h3>Углеводы в порции, г</h3><div class="g"><div class="c"><span>Проверьте и поправьте</span><input type="text" id="sc" inputmode="decimal" value="${SC.c}" style="text-align:right;background:none" oninput="$('#sd').innerHTML=''"></div></div><p class="mu" style="margin:6px 16px">По оценке ${xe(SC.c)} ХЕ. ${esc(SC.note)}</p>${dosePanel()}`;
+}
+function dosePanel(){
+ const p=S.p,last=S.log[S.log.length-1],h='<h3>Доза инсулина на еду</h3><div class="g pad">';
+ if(!p.icr)return h+`<p>Чтобы считать, нужен коэффициент от врача: сколько единиц инсулина на 1 ХЕ. Укажите его в профиле.</p><button class="lnk" onclick="go('prof')">Открыть профиль</button></div>`;
+ if(last&&Date.now()-last.t<216e5&&last.v<lo())return h+'<p style="color:var(--red)"><b>Последний замер низкий.</b> Доза сейчас недоступна. Откройте SOS.</p></div>';
+ return h+`<p class="mu">Приложение только умножает ХЕ на ваш коэффициент (${String(p.icr).replace('.',',')} ед на 1 ХЕ). Поправку на высокий сахар и нагрузку оно не учитывает.</p><label class="c" style="padding:8px 0"><input type="checkbox" id="sk" style="flex:none;width:auto"><span>Я проверил(а) количество углеводов</span></label><button class="btn" onclick="calc()">Посчитать</button><div id="sd"></div></div>`;
+}
+function calc(){
+ const g=num($('#sc').value),el=$('#sd');
+ if(!(g>=0&&g<=300)){el.innerHTML='<p class="err">Углеводы: число от 0 до 300 г.</p>';return}
+ if(!$('#sk').checked){el.innerHTML='<p class="err">Отметьте, что проверили количество углеводов.</p>';return}
+ const u=Math.round(g/12*S.p.icr*2)/2,last=S.log[S.log.length-1],fresh=last&&Date.now()-last.t<18e5;
+ el.innerHTML=`<p style="font-size:28px;font-weight:700;margin:12px 0 4px">${String(u).replace('.',',')} ед</p><p class="mu">${xe(g)} ХЕ × ${String(S.p.icr).replace('.',',')} ед. Это арифметика по вашему коэффициенту, а не назначение врача. Перед инъекцией сверьтесь с его планом.${u>15?'<br><b style="color:var(--red)">Доза выглядит большой. Проверьте углеводы и коэффициент.</b>':''}${fresh?'':'<br>Свежего замера нет: измерьте сахар до инъекции.'}${kid()?'<br>Ребёнку дозу вводит только взрослый.':''}</p>`;
+}
+const IC={scan:'<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>',today:'<circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/>',food:'<path d="M7 3v8M5 3v5a2 2 0 004 0V3M7 11v10M17 3c-2 2-3 5-3 8h3v10"/>',fam:'<circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.5 3-6 6-6s6 2.5 6 6M15 14.5c3 0 6 2 6 5.5"/>',prof:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-7 8-7s8 3 8 7"/>'};
+function render(){
+ document.documentElement.className=S.p&&S.p.age>=60?'sr':'';
+ const T=[['today','Сегодня'],['food','Еда'],['scan','Скан'],['fam','Семья'],['prof','Профиль']];
+ $('#nav').style.display=S.p?'flex':'none';
+ $('#nav').innerHTML=T.map(([k,l])=>`<button onclick="go('${k}')" ${tab==k?'aria-current="page"':''}><svg viewBox="0 0 24 24" aria-hidden="true">${IC[k]}</svg>${l}</button>`).join('');
+ $('#app').innerHTML=!S.p?`<h1>Сахарок</h1><p class="mu">Расскажите о себе. По этим ответам приложение подбирает блюда и тон подсказок. Данные хранятся на этом устройстве.</p>${profForm(null,1)}`:tab=='today'?today():tab=='food'?food():tab=='scan'?scanV():tab=='fam'?fam():prof();
+}
+const go=t=>{tab=t;render();scrollTo(0,0)};
+function addG(){
+ const v=num($('#gv').value);
+ if(!(v>=1&&v<=40)){$('#gerr').textContent='Введите число от 1 до 40, например 5,6.';return}
+ S.log.push({v:Math.round(v*10)/10,t:Date.now(),c:$('#gc').value});S.log=S.log.slice(-300);save();render();
+}
+function dl(t){S.log=S.log.filter(x=>x.t!==t);save();render()}
+function tg(id){const r=S.rem.find(x=>x.id==id);if(r)r.on=r.on?0:1;save()}
+function dr(id){S.rem=S.rem.filter(x=>x.id!=id);save();render()}
+function ar(){
+ const t=$('#rt').value,x=$('#rx').value.trim();
+ if(!t||!x){$('#rerr').textContent='Укажите время и напишите, что сделать.';return}
+ S.rem.push({id:Date.now(),t,x:x.slice(0,60),on:1});S.rem.sort((a,b)=>a.t<b.t?-1:1);save();render();
+}
+function wipe(){
+ sheet('<h2 style="margin:0 0 6px">Удалить данные?</h2><p class="mu">Профиль, замеры и локальный план исчезнут с этого устройства. Общий план семьи останется.</p><button class="btn red" onclick="wipe2()">Удалить</button>');
+}
+function wipe2(){try{localStorage.removeItem('sk2')}catch(e){}S={p:null,log:[],rem:[],fired:{},sub:0,lm:[],lp:{}};shut();tab='today';render()}
+const sheet=h=>{$('#sh').innerHTML='<div class="grab"></div>'+h+'<button class="btn gray" onclick="shut()">Закрыть</button>';$('#ov').classList.add('on')};
+const shut=()=>$('#ov').classList.remove('on');
+function sos(){
+ const al=S.p?S.p.al:[],fr=al.includes('fructose'),o=['глюкозные таблетки по инструкции (проверьте состав на аллергены)'];
+ if(!fr){o.push('яблочный сок, около 150 мл','сахар, около 3 чайных ложек, растворённый в воде')}
+ if(!fr&&!al.includes('honey'))o.push('мёд, 1 столовая ложка');
+ sheet(`<h2 style="margin:0 0 8px;color:var(--red)">Низкий сахар</h2>${S.p&&kid()?'<p><b>Сразу позови взрослого.</b></p>':''}<p>Если человеку плохо, он не может глотать или потерял сознание, ничего не давайте в рот и звоните <b>103</b> или <b>112</b>.</p><h3 style="margin-left:0">Около 15 г быстрых углеводов, подходит вам</h3><div class="g">${o.map(x=>`<div class="c">${x}</div>`).join('')}</div><h3 style="margin-left:0">Дальше</h3><div class="g"><div class="c">Через 15 минут измерьте сахар снова</div><div class="c">Если он всё ещё ниже диапазона, повторите</div><div class="c">Потом поешьте что-нибудь из раздела «Еда»</div><div class="c">Расскажите врачу об этом случае</div></div><p class="mu" style="margin-top:10px">Детям количество углеводов определяет врач.</p>`);
+}
+function toast(m){const t=$('#toast');t.innerHTML=`<span>${esc(m)}</span><button class="x" onclick="$('#toast').classList.remove('on')">Закрыть</button>`;t.classList.add('on')}
+addEventListener('keydown',e=>{if(e.key=='Escape')shut()});
+setInterval(()=>{
+ const d=new Date(),hm=d.toTimeString().slice(0,5),day=d.toDateString();
+ S.rem.forEach(r=>{const k=r.id+day+r.t;if(r.on&&r.t==hm&&!S.fired[k]){S.fired[k]=1;save();toast('Напоминание: '+r.x)}});
+},15000);
+render();
+</script>
+</body>
+</html>
